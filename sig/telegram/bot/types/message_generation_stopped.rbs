@@ -1,0 +1,14 @@
+    # Generated for telegram-bot-ruby 2.10.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class MessageGenerationStopped < Base
+        def self.new: (chat: Chat, ?message_thread_id: Integer, draft_id: Integer) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader chat: Chat
+        attr_reader message_thread_id: Integer?
+        attr_reader draft_id: Integer
+          end
+        end
+      end
+    end

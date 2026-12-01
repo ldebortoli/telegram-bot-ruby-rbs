@@ -1,0 +1,17 @@
+    # Generated for telegram-bot-ruby 2.10.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class Widget < Base
+        def self.new: (?id: String, ?width: Integer, ?height: Integer, html: String, ?public_data: String, ?chat_data: String) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader id: String?
+        attr_reader width: Integer?
+        attr_reader height: Integer?
+        attr_reader html: String
+        attr_reader public_data: String?
+        attr_reader chat_data: String?
+          end
+        end
+      end
+    end

@@ -1,100 +1,17 @@
 ---
-telegram_bot_api: '10.4'
-telegram_bot_ruby: 2.8.1
+telegram_bot_api: '10.5'
+telegram_bot_ruby: 2.10.0
 wrapper:
-  concrete_types: 363
-  union_types: 26
-  endpoints: 184
+  concrete_types: 399
+  union_types: 29
+  endpoints: 194
 official:
-  types: 425
-  methods: 193
+  types: 426
+  methods: 194
 not_yet_in_wrapper:
-  types:
-  - AreaPosition
-  - ChatShareTheme
-  - ChatShareThemeBackdrop
-  - ChatShareThemeBackdrops
-  - ChatShareThemeEmoji
-  - ChatShareThemeUniqueGift
-  - CommunityChatJoined
-  - DisabledButton
-  - EmojiType
-  - EmojiTypeCustomEmoji
-  - EmojiTypeEmoji
-  - EphemeralMessageParameters
-  - InputRichBlockButtons
-  - InputRichBlockDocument
-  - InputRichBlockExpandableBlockQuotation
-  - InputSharedWidgetMessageContent
-  - InputWidgetMessageContent
-  - MessageGenerationStopped
-  - PaidMessagesWaived
-  - RichBlockButtons
-  - RichBlockDocument
-  - RichBlockExpandableBlockQuotation
-  - RichMessageButton
-  - RichTextButton
-  - RichTextTonAddress
-  - SharedWidgetQuery
-  - TonNft
-  - TonNftAttribute
-  - TonWalletCard
-  - TonWalletCardSticker
-  - TonWalletTransfer
-  - Widget
-  - WidgetQuery
-  - WidgetQueryType
-  - WidgetQueryTypeData
-  - WidgetQueryTypeSentTransaction
-  - WidgetQueryTypeSignData
-  - WidgetQueryWallet
-  methods:
-  - answerWidgetQuery
-  - deleteBusinessAccountGift
-  - editMessageWidgetData
-  - editSharedWidgetData
-  - getChatMemberCount
-  - getChatShareThemeBackdrops
-  - getUniqueGift
-  - sendSharedWidget
-  - sendWidget
-  fields_on_existing_types:
-    ChatAdministratorRights:
-    - can_send_welcome_messages
-    ChatFullInfo:
-    - ton_wallet_card
-    - share_theme
-    ChatMemberAdministrator:
-    - can_send_welcome_messages
-    ExternalReplyInfo:
-    - widget
-    InlineKeyboardButton:
-    - disabled
-    InlineKeyboardMarkup:
-    - force_reply
-    InputRichBlockTable:
-    - is_compact
-    Message:
-    - widget
-    - community_chat_joined
-    - paid_messages_waived
-    - ton_wallet_transfer
-    ReplyKeyboardMarkup:
-    - force_reply
-    ReplyParameters:
-    - quote_rich_texts
-    RichBlockTable:
-    - is_compact
-    TextQuote:
-    - rich_texts
-    UniqueGiftInfo:
-    - text
-    - entities
-    - is_private
-    Update:
-    - widget_query
-    - shared_widget_query
-    - stopped_message_generation
+  types: []
+  methods: []
+  fields_on_existing_types: {}
 wrapper_only:
   types:
   - Error

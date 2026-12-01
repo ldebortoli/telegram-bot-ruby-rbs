@@ -1,0 +1,14 @@
+    # Generated for telegram-bot-ruby 2.10.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class InputRichBlockDocument < Base
+        def self.new: (?type: String, document: InputMediaDocument, ?caption: RichBlockCaption) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader type: String
+        attr_reader document: InputMediaDocument
+        attr_reader caption: RichBlockCaption?
+          end
+        end
+      end
+    end

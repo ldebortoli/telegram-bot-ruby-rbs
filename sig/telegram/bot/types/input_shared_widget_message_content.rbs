@@ -1,0 +1,17 @@
+    # Generated for telegram-bot-ruby 2.10.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class InputSharedWidgetMessageContent < Base
+        def self.new: (widget_id: String, ?chat_data: String, ?caption: String, ?parse_mode: String, ?caption_entities: Array[MessageEntity], ?show_caption_above_media: bool) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader widget_id: String
+        attr_reader chat_data: String?
+        attr_reader caption: String?
+        attr_reader parse_mode: String?
+        attr_reader caption_entities: Array[MessageEntity]?
+        attr_reader show_caption_above_media: bool?
+          end
+        end
+      end
+    end

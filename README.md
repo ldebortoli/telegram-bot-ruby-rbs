@@ -2,15 +2,15 @@
 
 RBS signatures for [`telegram-bot-ruby`](https://github.com/atipugin/telegram-bot-ruby), generated from the wrapper's real Ruby surface and checked against the [official Telegram Bot API](https://core.telegram.org/bots/api).
 
-Version `0.2.x` targets `telegram-bot-ruby >= 2.8.1, < 2.9`. The current normalized documentation snapshot is Telegram Bot API 10.4.
+Version `0.3.x` targets `telegram-bot-ruby >= 2.10.0, < 2.11` and uses the Telegram Bot API 10.5 snapshot. Use `0.2.0` for `telegram-bot-ruby` 2.8.1. For `2.10.0`, the return type of `get_me` is `Types::BotFullInfo`.
 
 ## Installation
 
 Add both gems to your bundle:
 
 ```ruby
-gem "telegram-bot-ruby", "~> 2.8.1"
-gem "telegram-bot-ruby-rbs", "~> 0.2.0", require: false
+gem "telegram-bot-ruby", "~> 2.10.0"
+gem "telegram-bot-ruby-rbs", "~> 0.3.0", require: false
 ```
 
 RBS, Steep and compatible editors discover the `.rbs` files from the installed gem's `sig/` directory. This gem adds no runtime behavior.

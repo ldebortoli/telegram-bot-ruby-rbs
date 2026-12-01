@@ -8,7 +8,7 @@ require "telegram/bot"
 
 GENERATOR_ROOT = File.expand_path("..", __dir__)
 SNAPSHOT = YAML.safe_load_file(File.join(GENERATOR_ROOT, "data/telegram_bot_api.yml"), permitted_classes: [Time])
-WRAPPER = Gem::Specification.find_by_name("telegram-bot-ruby", ">= 2.8.1", "< 2.9")
+WRAPPER = Gem::Specification.find_by_name("telegram-bot-ruby", ">= 2.10.0", "< 2.11")
 SOURCE_ROOT = WRAPPER.full_gem_path
 TYPE_SOURCE = File.join(SOURCE_ROOT, "lib/telegram/bot/types")
 SIG_ROOT = File.join(GENERATOR_ROOT, "sig/telegram/bot")
@@ -149,7 +149,8 @@ def wrapper_classes
     name = source[/^\s*class ([A-Z][A-Za-z0-9]+) < Base/, 1]
     next unless name
 
-    fields = source.scan(/^\s*attribute(\?)? :([a-zA-Z0-9_]+),\s*(.+)$/).map do |optional, field, expression|
+    declarations = source.gsub(/(?<=[,|])[ \t]*\r?\n[ \t]+/, " ")
+    fields = declarations.scan(/^\s*attribute(\?)? :([a-zA-Z0-9_]+),\s*(.+)$/).map do |optional, field, expression|
       {
         "name" => field,
         "expression" => expression.strip,
