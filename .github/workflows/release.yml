@@ -16,8 +16,24 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Select package for this tag
+        id: package
+        shell: bash
+        run: |
+          directory=.
+          if [[ "$GITHUB_REF_NAME" == "v0.2.1" ]]; then
+            directory=compat/2.9
+          fi
+          [[ "$GITHUB_REF_NAME" == "v$(< "$directory/VERSION")" ]]
+          printf 'directory=%s\nruby=%s\n' "$directory" "$(<.ruby-version)" >> "$GITHUB_OUTPUT"
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ruby
+          ruby-version: ${{ steps.package.outputs.ruby }}
           bundler-cache: true
+          working-directory: ${{ steps.package.outputs.directory }}
+      - name: Validate tagged package
+        run: bundle exec rake
+        working-directory: ${{ steps.package.outputs.directory }}
       - uses: rubygems/release-gem@v1
+        with:
+          working-directory: ${{ steps.package.outputs.directory }}

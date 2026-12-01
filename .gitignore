@@ -6,3 +6,7 @@
 
 /.codex/
 /coverage/
+
+/compat/*/pkg/
+/compat/*/coverage/
+/compat/*/.bundle/

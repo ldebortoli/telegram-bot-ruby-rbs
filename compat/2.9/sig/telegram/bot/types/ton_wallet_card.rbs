@@ -1,0 +1,15 @@
+    # Generated for telegram-bot-ruby 2.9.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class TonWalletCard < Base
+        def self.new: (address: String, amount: String, stickers: Array[TonWalletCardSticker], ?background_nft_address: String) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader address: String
+        attr_reader amount: String
+        attr_reader stickers: Array[TonWalletCardSticker]
+        attr_reader background_nft_address: String?
+          end
+        end
+      end
+    end

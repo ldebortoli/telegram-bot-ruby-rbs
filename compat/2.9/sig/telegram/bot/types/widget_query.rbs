@@ -1,0 +1,21 @@
+    # Generated for telegram-bot-ruby 2.9.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class WidgetQuery < Base
+        def self.new: (id: String, from: User, ?chat: Chat, ?message_id: Integer, ?inline_message_id: String, chat_instance: String, ?chat_type: String, type: widget_query_type, data: String, ?widget_id: String) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader id: String
+        attr_reader from: User
+        attr_reader chat: Chat?
+        attr_reader message_id: Integer?
+        attr_reader inline_message_id: String?
+        attr_reader chat_instance: String
+        attr_reader chat_type: String?
+        attr_reader type: widget_query_type
+        attr_reader data: String
+        attr_reader widget_id: String?
+          end
+        end
+      end
+    end

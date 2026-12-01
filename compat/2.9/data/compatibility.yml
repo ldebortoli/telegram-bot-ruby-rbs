@@ -1,0 +1,19 @@
+---
+telegram_bot_api: '10.4'
+telegram_bot_ruby: 2.9.0
+wrapper:
+  concrete_types: 398
+  union_types: 29
+  endpoints: 193
+official:
+  types: 425
+  methods: 193
+not_yet_in_wrapper:
+  types: []
+  methods: []
+  fields_on_existing_types: {}
+wrapper_only:
+  types:
+  - Error
+  - StoryAreaPosition
+  methods: []

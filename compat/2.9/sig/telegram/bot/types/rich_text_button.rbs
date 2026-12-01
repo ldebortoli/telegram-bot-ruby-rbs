@@ -1,0 +1,13 @@
+    # Generated for telegram-bot-ruby 2.9.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class RichTextButton < Base
+        def self.new: (?type: String, button: RichMessageButton) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader type: String
+        attr_reader button: RichMessageButton
+          end
+        end
+      end
+    end

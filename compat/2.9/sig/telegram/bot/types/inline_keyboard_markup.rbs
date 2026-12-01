@@ -1,0 +1,13 @@
+    # Generated for telegram-bot-ruby 2.9.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class InlineKeyboardMarkup < Base
+        def self.new: (inline_keyboard: Array[Array[InlineKeyboardButton]], ?force_reply: bool) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader inline_keyboard: Array[Array[InlineKeyboardButton]]
+        attr_reader force_reply: bool?
+          end
+        end
+      end
+    end

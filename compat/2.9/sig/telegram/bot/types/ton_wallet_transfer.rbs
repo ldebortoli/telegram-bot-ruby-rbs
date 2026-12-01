@@ -1,0 +1,15 @@
+    # Generated for telegram-bot-ruby 2.9.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class TonWalletTransfer < Base
+        def self.new: (transaction_id: String, peer_address: String, amount: String, ?comment: String) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader transaction_id: String
+        attr_reader peer_address: String
+        attr_reader amount: String
+        attr_reader comment: String?
+          end
+        end
+      end
+    end
