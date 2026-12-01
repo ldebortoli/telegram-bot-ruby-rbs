@@ -14,7 +14,7 @@ at_exit do
   }.transform_values do |counts|
     { covered: counts.count(&:positive?), total: counts.length }
   end
-  directory = File.expand_path("../coverage", __dir__)
+  directory = File.join(Bundler.root, "coverage")
   Dir.mkdir(directory) unless Dir.exist?(directory)
   File.write(File.join(directory, "result.json"), JSON.pretty_generate(metrics))
   puts "Generator coverage: #{metrics}"

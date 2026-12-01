@@ -1,0 +1,15 @@
+    # Generated for telegram-bot-ruby 2.9.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class WidgetQueryWallet < Base
+        def self.new: (address: String, amount: String, ?public_key: String, ?state_init: String) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader address: String
+        attr_reader amount: String
+        attr_reader public_key: String?
+        attr_reader state_init: String?
+          end
+        end
+      end
+    end

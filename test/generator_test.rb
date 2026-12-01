@@ -3,7 +3,7 @@
 require_relative "test_helper"
 load File.expand_path("../script/generate", __dir__)
 
-describe "signature generation for telegram-bot-ruby 2.10" do
+describe "signature generation for the installed Telegram client" do
   it "resolves deferred recursive unions without embedding Ruby expressions" do
     _(source_type("Types::Array.of(Types.deferred(:InputRichBlock))", ALIASES)).must_equal("Array[input_rich_block]")
     _(source_type("Types.deferred(:InputRichBlock)", ALIASES, namespace: true)).must_equal("Types::input_rich_block")
@@ -68,9 +68,9 @@ describe "signature generation for telegram-bot-ruby 2.10" do
   it "retains the complete generated output across a second generation" do
     files = Dir[File.join(SIG_ROOT, "**/*.rbs")].sort
     before = files.to_h { |path| [path, File.binread(path)] }
-    output = IO.popen([RbConfig.ruby, File.join(ROOT, "script/generate")], &:read)
+    output = IO.popen([RbConfig.ruby, File.expand_path("../script/generate", __dir__)], &:read)
     _($?.success?).must_equal(true)
-    _(output).must_include("399 concrete types, 29 unions and 194 endpoints")
+    _(output).must_include("for telegram-bot-ruby #{CLIENT_VERSION}")
     after = Dir[File.join(SIG_ROOT, "**/*.rbs")].sort.to_h { |path| [path, File.binread(path)] }
     _(after).must_equal(before)
   end

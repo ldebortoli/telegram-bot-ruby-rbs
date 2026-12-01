@@ -18,7 +18,7 @@ describe "telegram-bot-ruby runtime assumptions" do
     _(api.respond_to?(:sendMessage)).must_equal(true)
   end
 
-  it "deserializes both spellings of getMe into BotFullInfo without a network call" do
+  it "deserializes both spellings of getMe into the version-specific type without a network call" do
     api = Telegram::Bot::Api.new("test-token")
     data = {
       id: 1, is_bot: true, first_name: "Ada", active_usernames: ["AdaBot"],
@@ -29,12 +29,19 @@ describe "telegram-bot-ruby runtime assumptions" do
       allows_users_to_create_topics: false, has_topic_sidebar: false,
       can_manage_bots: false, supports_join_request_queries: false
     }
-    response = { "ok" => true, "result" => data.transform_keys(&:to_s) }
+    klass = if CLIENT_VERSION >= Gem::Version.new("2.10.0")
+              Telegram::Bot::Types::BotFullInfo
+            else
+              Telegram::Bot::Types::User
+            end
+    supported_fields = klass.schema.keys.map(&:name)
+    response = { "ok" => true, "result" => data.slice(*supported_fields).transform_keys(&:to_s) }
     api.stub(:call, ->(endpoint) { _(endpoint).must_equal("getMe"); response }) do
       [api.get_me, api.getMe].each do |bot|
-        _(bot).must_be_instance_of(Telegram::Bot::Types::BotFullInfo)
-        _(bot.active_usernames).must_equal(["AdaBot"])
-        _(bot.inline_query_placeholder).must_be_nil
+        _(bot).must_be_instance_of(klass)
+        _(bot.first_name).must_equal("Ada")
+        _(bot.username).must_be_nil
+        _(bot.active_usernames).must_equal(["AdaBot"]) if supported_fields.include?(:active_usernames)
       end
     end
   end

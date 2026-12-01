@@ -6,9 +6,9 @@ require "fileutils"
 require "yaml"
 require "telegram/bot"
 
-GENERATOR_ROOT = File.expand_path("..", __dir__)
+GENERATOR_ROOT = Bundler.root.to_s
 SNAPSHOT = YAML.safe_load_file(File.join(GENERATOR_ROOT, "data/telegram_bot_api.yml"), permitted_classes: [Time])
-WRAPPER = Gem::Specification.find_by_name("telegram-bot-ruby", ">= 2.10.0", "< 2.11")
+WRAPPER = Gem.loaded_specs.fetch("telegram-bot-ruby")
 SOURCE_ROOT = WRAPPER.full_gem_path
 TYPE_SOURCE = File.join(SOURCE_ROOT, "lib/telegram/bot/types")
 SIG_ROOT = File.join(GENERATOR_ROOT, "sig/telegram/bot")

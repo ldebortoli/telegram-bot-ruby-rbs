@@ -5,17 +5,19 @@ require "rake/testtask"
 
 desc "Regenerate signatures from the installed wrapper and API snapshot"
 task :generate do
-  ruby "script/generate"
+  ruby File.join(__dir__, "script/generate")
 end
 
 desc "Refresh the normalized official Telegram Bot API snapshot"
 task :update_api do
-  ruby "script/update_api"
+  abort "Use the project root to refresh the current API snapshot" unless Bundler.root.to_s == __dir__
+
+  ruby File.join(__dir__, "script/update_api")
 end
 
 Rake::TestTask.new do |task|
-  task.libs << "test"
-  task.pattern = "test/**/*_test.rb"
+  task.libs << File.join(__dir__, "test")
+  task.pattern = File.join(__dir__, "test/**/*_test.rb")
 end
 
 desc "Validate every generated RBS declaration"
