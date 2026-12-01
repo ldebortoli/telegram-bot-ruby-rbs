@@ -1,8 +1,8 @@
 ---
-api_version: '10.4'
+api_version: '10.5'
 source_url: https://core.telegram.org/bots/api
-retrieved_at: '2026-11-18T01:01:34Z'
-source_sha256: ed0ba4dc2ff46eb6b2ecc68409ed673fc13056d69a5f2f8e4310a5a92f212661
+retrieved_at: '2026-12-01T13:45:41Z'
+source_sha256: b2596ed7a8a2c309680f3e17c7d48f0951ee9848fa05c82301ee470bb7b6c63e
 types:
   AcceptedGiftTypes:
     fields:
@@ -328,6 +328,63 @@ types:
     fields:
     - name: description
       type: String
+      optional: false
+    union: []
+  BotFullInfo:
+    fields:
+    - name: id
+      type: Integer
+      optional: false
+    - name: is_bot
+      type: 'True'
+      optional: false
+    - name: first_name
+      type: String
+      optional: false
+    - name: username
+      type: String
+      optional: true
+    - name: active_usernames
+      type: Array of String
+      optional: true
+    - name: can_join_groups
+      type: Boolean
+      optional: false
+    - name: can_read_all_group_messages
+      type: Boolean
+      optional: false
+    - name: supports_guest_queries
+      type: Boolean
+      optional: false
+    - name: supports_inline_queries
+      type: Boolean
+      optional: false
+    - name: inline_query_placeholder
+      type: String
+      optional: true
+    - name: needs_inline_query_location
+      type: Boolean
+      optional: false
+    - name: can_connect_to_business
+      type: Boolean
+      optional: false
+    - name: has_main_web_app
+      type: Boolean
+      optional: false
+    - name: has_topics_enabled
+      type: Boolean
+      optional: false
+    - name: allows_users_to_create_topics
+      type: Boolean
+      optional: false
+    - name: has_topic_sidebar
+      type: Boolean
+      optional: false
+    - name: can_manage_bots
+      type: Boolean
+      optional: false
+    - name: supports_join_request_queries
+      type: Boolean
       optional: false
     union: []
   BotName:
@@ -3448,8 +3505,8 @@ types:
     - name: type
       type: String
       optional: false
-    - name: text
-      type: RichText
+    - name: blocks
+      type: Array of InputRichBlock
       optional: false
     - name: credit
       type: RichText
@@ -5578,8 +5635,8 @@ types:
     - name: type
       type: String
       optional: false
-    - name: text
-      type: RichText
+    - name: blocks
+      type: Array of RichBlock
       optional: false
     - name: credit
       type: RichText
@@ -7045,36 +7102,6 @@ types:
     - name: added_to_attachment_menu
       type: 'True'
       optional: true
-    - name: can_join_groups
-      type: Boolean
-      optional: true
-    - name: can_read_all_group_messages
-      type: Boolean
-      optional: true
-    - name: supports_guest_queries
-      type: Boolean
-      optional: true
-    - name: supports_inline_queries
-      type: Boolean
-      optional: true
-    - name: can_connect_to_business
-      type: Boolean
-      optional: true
-    - name: has_main_web_app
-      type: Boolean
-      optional: true
-    - name: has_topics_enabled
-      type: Boolean
-      optional: true
-    - name: allows_users_to_create_topics
-      type: Boolean
-      optional: true
-    - name: can_manage_bots
-      type: Boolean
-      optional: true
-    - name: supports_join_request_queries
-      type: Boolean
-      optional: true
     union: []
   UserChatBoosts:
     fields:
@@ -7431,6 +7458,9 @@ types:
       optional: true
     - name: from_attachment_menu
       type: Boolean
+      optional: true
+    - name: inviter
+      type: User
       optional: true
     union: []
 methods:
@@ -10524,6 +10554,53 @@ methods:
     - name: photo
       type: InputProfilePhoto
       required: true
+  setMySettings:
+    parameters:
+    - name: supports_inline_queries
+      type: Boolean
+      required: false
+    - name: inline_query_placeholder
+      type: String
+      required: false
+    - name: needs_inline_query_location
+      type: Boolean
+      required: false
+    - name: inline_feedback_share_denominator
+      type: Integer
+      required: false
+    - name: can_join_groups
+      type: Boolean
+      required: false
+    - name: can_read_all_group_messages
+      type: Boolean
+      required: false
+    - name: can_connect_to_business
+      type: Boolean
+      required: false
+    - name: can_manage_bots
+      type: Boolean
+      required: false
+    - name: supports_guest_queries
+      type: Boolean
+      required: false
+    - name: supports_join_request_queries
+      type: Boolean
+      required: false
+    - name: has_topics_enabled
+      type: Boolean
+      required: false
+    - name: allows_users_to_create_topics
+      type: Boolean
+      required: false
+    - name: has_topic_sidebar
+      type: Boolean
+      required: false
+    - name: can_communicate_with_bots
+      type: Boolean
+      required: false
+    - name: callback_query_mode
+      type: String
+      required: false
   setMyShortDescription:
     parameters:
     - name: short_description

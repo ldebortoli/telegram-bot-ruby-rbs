@@ -5,7 +5,7 @@ require "yaml"
 
 describe "generated signature coverage" do
   before do
-    @wrapper_root = Gem::Specification.find_by_name("telegram-bot-ruby", ">= 2.8.1", "< 2.9").full_gem_path
+    @wrapper_root = Gem::Specification.find_by_name("telegram-bot-ruby", ">= 2.10.0", "< 2.11").full_gem_path
     @type_root = File.join(@wrapper_root, "lib/telegram/bot/types")
     @signature_root = File.join(ROOT, "sig/telegram/bot/types")
   end
@@ -44,10 +44,20 @@ describe "generated signature coverage" do
     _(missing).must_be_empty
   end
 
+  it "models Bot API 10.5 settings and the new getMe result type" do
+    api_signature = File.read(File.join(ROOT, "sig/telegram/bot/api.rbs"))
+    _(api_signature).must_include("def get_me: () -> Types::BotFullInfo")
+    _(api_signature).must_include("def getMe: () -> Types::BotFullInfo")
+    _(api_signature).must_match(/def set_my_settings: .*\?callback_query_mode: String\) -> bool$/)
+    _(File.read(File.join(@signature_root, "bot_full_info.rbs"))).must_include(
+      "attr_reader active_usernames: Array[String]?"
+    )
+  end
+
   it "records the official source and unsupported API surface" do
     compatibility = YAML.safe_load_file(File.join(ROOT, "data/compatibility.yml"))
-    _(compatibility.fetch("telegram_bot_api")).must_match(/\A\d+\.\d+\z/)
-    _(compatibility.fetch("telegram_bot_ruby")).must_equal("2.8.1")
+    _(compatibility.fetch("telegram_bot_api")).must_equal("10.5")
+    _(compatibility.fetch("telegram_bot_ruby")).must_equal("2.10.0")
     _(compatibility.dig("not_yet_in_wrapper", "methods")).must_be_kind_of(Array)
   end
 end

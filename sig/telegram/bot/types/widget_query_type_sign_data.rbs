@@ -1,0 +1,14 @@
+    # Generated for telegram-bot-ruby 2.10.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class WidgetQueryTypeSignData < Base
+        def self.new: (?type: String, wallet: WidgetQueryWallet, sign_data: String) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader type: String
+        attr_reader wallet: WidgetQueryWallet
+        attr_reader sign_data: String
+          end
+        end
+      end
+    end

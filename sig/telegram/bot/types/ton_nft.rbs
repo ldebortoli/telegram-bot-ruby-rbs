@@ -1,0 +1,18 @@
+    # Generated for telegram-bot-ruby 2.10.0. Do not edit by hand.
+    module Telegram
+      module Bot
+        module Types
+          class TonNft < Base
+        def self.new: (address: String, ?collection_address: String, index: String, name: String, description: String, ?attributes: Array[TonNftAttribute], ?gift: UniqueGift) -> instance
+                    | (?Hash[Symbol | String, untyped] attributes) -> instance
+        attr_reader address: String
+        attr_reader collection_address: String?
+        attr_reader index: String
+        attr_reader name: String
+        attr_reader description: String
+        attr_reader attributes: Array[TonNftAttribute]?
+        attr_reader gift: UniqueGift?
+          end
+        end
+      end
+    end

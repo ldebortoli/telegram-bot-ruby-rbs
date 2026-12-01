@@ -3,7 +3,7 @@
 require_relative "test_helper"
 load File.expand_path("../script/generate", __dir__)
 
-describe "signature generation for telegram-bot-ruby 2.8" do
+describe "signature generation for telegram-bot-ruby 2.10" do
   it "resolves deferred recursive unions without embedding Ruby expressions" do
     _(source_type("Types::Array.of(Types.deferred(:InputRichBlock))", ALIASES)).must_equal("Array[input_rich_block]")
     _(source_type("Types.deferred(:InputRichBlock)", ALIASES, namespace: true)).must_equal("Types::input_rich_block")
@@ -12,6 +12,14 @@ describe "signature generation for telegram-bot-ruby 2.8" do
     _(signature).wont_include("deferred")
     unions = File.read(File.join(SIG_ROOT, "types/unions.rbs"))
     _(unions).must_include("type rich_text = String | Array[rich_text] | RichTextBold")
+  end
+
+  it "keeps every alternative of a multiline Dry::Struct attribute" do
+    media = CLASSES.fetch("InputRichMessageMedia").fetch("fields").find { |field| field["name"] == "media" }
+    expected = %w[InputMediaAnimation InputMediaAudio InputMediaDocument InputMediaPhoto InputMediaVideo InputMediaVoiceNote]
+    _(split_union(media.fetch("expression"))).must_equal(expected)
+    signature = File.read(File.join(SIG_ROOT, "types/input_rich_message_media.rbs"))
+    _(signature).must_include("attr_reader media: (#{expected.join(' | ')})")
   end
 
   it "preserves optional nested unions and primitive types" do
@@ -62,7 +70,7 @@ describe "signature generation for telegram-bot-ruby 2.8" do
     before = files.to_h { |path| [path, File.binread(path)] }
     output = IO.popen([RbConfig.ruby, File.join(ROOT, "script/generate")], &:read)
     _($?.success?).must_equal(true)
-    _(output).must_include("363 concrete types, 26 unions and 184 endpoints")
+    _(output).must_include("399 concrete types, 29 unions and 194 endpoints")
     after = Dir[File.join(SIG_ROOT, "**/*.rbs")].sort.to_h { |path| [path, File.binread(path)] }
     _(after).must_equal(before)
   end

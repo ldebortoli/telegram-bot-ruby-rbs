@@ -1,9 +1,9 @@
-    # Generated for telegram-bot-ruby 2.8.1. Do not edit by hand.
+    # Generated for telegram-bot-ruby 2.10.0. Do not edit by hand.
     module Telegram
       module Bot
         module Types
           class InlineKeyboardButton < Base
-        def self.new: (text: String, ?icon_custom_emoji_id: String, ?style: String, ?url: String, ?callback_data: String, ?web_app: WebAppInfo, ?login_url: LoginUrl, ?switch_inline_query: String, ?switch_inline_query_current_chat: String, ?switch_inline_query_chosen_chat: SwitchInlineQueryChosenChat, ?copy_text: CopyTextButton, ?callback_game: CallbackGame, ?pay: bool) -> instance
+        def self.new: (text: String, ?icon_custom_emoji_id: String, ?style: String, ?url: String, ?callback_data: String, ?web_app: WebAppInfo, ?login_url: LoginUrl, ?switch_inline_query: String, ?switch_inline_query_current_chat: String, ?switch_inline_query_chosen_chat: SwitchInlineQueryChosenChat, ?copy_text: CopyTextButton, ?callback_game: CallbackGame, ?pay: bool, ?disabled: DisabledButton) -> instance
                     | (?Hash[Symbol | String, untyped] attributes) -> instance
         attr_reader text: String
         attr_reader icon_custom_emoji_id: String?
@@ -18,6 +18,7 @@
         attr_reader copy_text: CopyTextButton?
         attr_reader callback_game: CallbackGame?
         attr_reader pay: bool?
+        attr_reader disabled: DisabledButton?
           end
         end
       end
