@@ -61,7 +61,9 @@ describe "generated signature coverage" do
 
   it "records the official source and unsupported API surface" do
     compatibility = YAML.safe_load_file(File.join(ROOT, "data/compatibility.yml"))
-    _(compatibility.fetch("telegram_bot_api")).must_equal(CLIENT_VERSION >= Gem::Version.new("2.10.0") ? "10.5" : "10.4")
+    api_versions = { "2.8" => "10.2", "2.9" => "10.4", "2.10" => "10.5" }
+    client_minor = CLIENT_VERSION.segments.first(2).join(".")
+    _(compatibility.fetch("telegram_bot_api")).must_equal(api_versions.fetch(client_minor))
     _(compatibility.fetch("telegram_bot_ruby")).must_equal(CLIENT_VERSION.to_s)
     _(compatibility.dig("not_yet_in_wrapper", "methods")).must_be_kind_of(Array)
   end

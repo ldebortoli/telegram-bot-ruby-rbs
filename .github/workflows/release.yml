@@ -20,10 +20,11 @@ jobs:
         id: package
         shell: bash
         run: |
-          directory=.
-          if [[ "$GITHUB_REF_NAME" == "v0.2.1" ]]; then
-            directory=compat/2.9
-          fi
+          case "$GITHUB_REF_NAME" in
+            v0.2.1) directory=compat/2.9 ;;
+            v0.2.2) directory=compat/2.8.0 ;;
+            *) directory=. ;;
+          esac
           [[ "$GITHUB_REF_NAME" == "v$(< "$directory/VERSION")" ]]
           printf 'directory=%s\nruby=%s\n' "$directory" "$(<.ruby-version)" >> "$GITHUB_OUTPUT"
       - uses: ruby/setup-ruby@v1

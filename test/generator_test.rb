@@ -11,12 +11,17 @@ describe "signature generation for the installed Telegram client" do
     _(signature).must_include("blocks: Array[input_rich_block]")
     _(signature).wont_include("deferred")
     unions = File.read(File.join(SIG_ROOT, "types/unions.rbs"))
-    _(unions).must_include("type rich_text = String | Array[rich_text] | RichTextBold")
+    if CLIENT_VERSION == Gem::Version.new("2.8.0")
+      _(unions).must_include("type rich_text = RichTextBold |")
+    else
+      _(unions).must_include("type rich_text = String | Array[rich_text] | RichTextBold")
+    end
   end
 
   it "keeps every alternative of a multiline Dry::Struct attribute" do
     media = CLASSES.fetch("InputRichMessageMedia").fetch("fields").find { |field| field["name"] == "media" }
     expected = %w[InputMediaAnimation InputMediaAudio InputMediaDocument InputMediaPhoto InputMediaVideo InputMediaVoiceNote]
+    expected.delete("InputMediaDocument") if CLIENT_VERSION < Gem::Version.new("2.9.0")
     _(split_union(media.fetch("expression"))).must_equal(expected)
     signature = File.read(File.join(SIG_ROOT, "types/input_rich_message_media.rbs"))
     _(signature).must_include("attr_reader media: (#{expected.join(' | ')})")

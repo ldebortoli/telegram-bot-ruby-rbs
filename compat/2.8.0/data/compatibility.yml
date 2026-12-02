@@ -1,0 +1,19 @@
+---
+telegram_bot_api: '10.2'
+telegram_bot_ruby: 2.8.0
+wrapper:
+  concrete_types: 363
+  union_types: 26
+  endpoints: 184
+official:
+  types: 388
+  methods: 185
+not_yet_in_wrapper:
+  types: []
+  methods:
+  - getChatMemberCount
+  fields_on_existing_types: {}
+wrapper_only:
+  types:
+  - Error
+  methods: []
