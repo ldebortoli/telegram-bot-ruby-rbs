@@ -9,6 +9,7 @@ The installed client determines which signatures you need.
 | `>= 2.10.0, < 2.11` | `0.3.0` | 10.5 |
 | `>= 2.9.0, < 2.10` | `0.2.1` | 10.4 |
 | `>= 2.8.1, < 2.9` | `0.2.0` | 10.4 |
+| `2.8.0` | `0.2.2` | 10.2 |
 | `>= 2.7.0, < 2.8` | `0.1.0` | 10.2 |
 
 In 2.9, `get_me` returns `Types::User`. In 2.10, it returns `Types::BotFullInfo`.
@@ -45,7 +46,7 @@ bundle exec rake             # tests, 100% generator coverage, and rbs validate
 bundle exec rake build
 ```
 
-To regenerate and validate the 2.9 package, run these commands from `compat/2.9` using its own bundle and Bot API 10.4 snapshot. The API refresh task applies to the current client at the repository root. The release workflow selects the package that matches the version tag.
+To regenerate and validate compatibility packages, run these commands from `compat/2.8.0` or `compat/2.9` using the bundle and Bot API snapshot in that directory. The API refresh task applies to the current client at the repository root. The release workflow selects the package that matches the version tag.
 
 The generated files are committed so consumers never need network access or generator dependencies.
 

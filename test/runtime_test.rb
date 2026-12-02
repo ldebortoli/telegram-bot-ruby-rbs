@@ -46,7 +46,15 @@ describe "telegram-bot-ruby runtime assumptions" do
     end
   end
 
-  it "constructs recursive rich text" do
+  it "models the deployed client's support for recursive rich text" do
+    rich_text = Telegram::Bot::Types::RichText
+    if CLIENT_VERSION == Gem::Version.new("2.8.0")
+      _(rich_text.try("hello").failure?).must_equal(true)
+      _(rich_text.try(["hello"]).failure?).must_equal(true)
+      return
+    end
+
+    _(rich_text.try("hello").success?).must_equal(true)
     text = Telegram::Bot::Types::RichTextBold.new(text: ["hello", { type: "italic", text: "world" }])
     block = Telegram::Bot::Types::InputRichBlockBlockQuotation.new(
       blocks: [{ type: "paragraph", text: text.to_h }]
